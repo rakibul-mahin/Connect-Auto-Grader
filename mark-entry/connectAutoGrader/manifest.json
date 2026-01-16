@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Connect Auto-Grader",
+  "version": "1.0",
+  "description": "Auto-fill marks from Google Sheets to Connect.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icont.png", 
+      "48": "icont.png",
+      "128": "icont.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://connect.bracu.ac.bd/*", "https://bux.bracu.ac.bd/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

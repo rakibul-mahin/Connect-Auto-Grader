@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Connect Auto-Grader</title>
+  <style>
+    :root {
+      --primary: #2563eb;       /* Modern Blue */
+      --primary-hover: #1d4ed8; /* Darker Blue */
+      --bg: #f8fafc;           /* Light Gray Background */
+      --surface: #ffffff;      /* White Cards */
+      --text: #334155;         /* Slate Text */
+      --text-light: #64748b;   /* Light Slate */
+      --border: #e2e8f0;       /* Subtle Border */
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+    }
+
+    body {
+      width: 340px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      padding: 20px;
+      margin: 0;
+      color: var(--text);
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 15px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .icon {
+      font-size: 20px;
+    }
+
+    /* Input Section */
+    .label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-light);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 12px;
+      color: var(--text);
+      box-sizing: border-box;
+      resize: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea::placeholder {
+      color: #cbd5e1;
+    }
+
+    /* Button */
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 15px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* Status & Reports */
+    #status {
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .success-box {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #bbf7d0;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .error-box {
+      background: var(--error-bg);
+      color: var(--error-text);
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #fecaca;
+      margin-top: 10px;
+    }
+
+    .missing-list {
+      font-family: 'Consolas', monospace;
+      font-weight: 600;
+      margin-top: 8px;
+      padding: 8px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    
+    /* Custom Scrollbar for Textarea */
+    textarea::-webkit-scrollbar { width: 8px; }
+    textarea::-webkit-scrollbar-track { background: transparent; }
+    textarea::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="icon">🎓</div>
+    <h3>Connect Auto-Grader</h3>
+  </div>
+  
+  <span class="label">Paste Data (Student ID and Total Marks)</span>
+  
+  <textarea id="pasteArea" placeholder="23201501 25&#10;22301202 30&#10;19101234 85"></textarea>
+  
+  <button id="fillBtn">Start Auto-Fill</button>
+  
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
